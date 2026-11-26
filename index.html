@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador Tesis Explicativa - Rodriguez Alex</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:#fff;padding:20px;max-width:900px;margin:auto}
+h1{color:#38bdf8} h2{color:#facc15;border-bottom:1px solid #333;padding-bottom:5px}
+.card{background:#1e293b;padding:18px;border-radius:12px;margin-bottom:20px}
+input,textarea,select{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:none}
+button{background:#22c55e;color:#000;font-weight:bold;padding:12px 18px;border:none;border-radius:8px;cursor:pointer;width:100%}
+.result{background:#fff;color:#111;padding:15px;border-radius:10px;white-space:pre-wrap;margin-top:10px}
+table{width:100%;background:#fff;color:#111;border-collapse:collapse} td,th{border:1px solid #ccc;padding:8px;text-align:left}
+.error{background:#fee2e2;border-left:5px solid red;padding:10px;margin:8px 0;color:#111;border-radius:8px}
+.ok{background:#dcfce7;border-left:5px solid green;padding:10px;margin:8px 0;color:#111;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>🎓 Generador Tesis Explicativa - UNASAM</h1>
+<p><b>Autor:</b> Rodriguez Alex | Escuela de Administración - UNASAM</p>
+<p><b>Repositorio:</b> Generador_Tesis_Explicativa_Rodriguez_Alex</p>
+<p><b>Modelo de clases:</b> [a, b, c] → [m] → [n]</p>
+
+<div class="card">
+<h2>1. Tus datos</h2>
+<label>Apellido:</label><input id="apellido" value="Rodriguez">
+<label>Nombre:</label><input id="nombre" value="Alex">
+<label>Factor a:</label><input id="a" placeholder="Ej: Liderazgo">
+<label>Factor b:</label><input id="b" placeholder="Ej: Comunicación">
+<label>Factor c:</label><input id="c" placeholder="Ej: Motivación">
+<label>Variable Mediadora m:</label><input id="m" placeholder="Ej: Clima organizacional">
+<label>Variable Dependiente n:</label><input id="n" placeholder="Ej: Desempeño laboral">
+<label>Lugar / Empresa:</label><input id="lugar" placeholder="Ej: Municipalidad de Huaraz">
+<label>Año:</label><input id="anio" value="2026">
+<label>Verbo explicativo:</label>
+<select id="verbo"><option>inciden</option><option>influyen</option><option>impactan</option><option>determinan</option><option>explican</option></select>
+<button onclick="generar()">GENERAR TÍTULO, PREGUNTA, OBJETIVO E HIPÓTESIS</button>
+<div id="salida" class="result">Aquí aparecerá tu tesis...</div>
+</div>
+
+<div class="card">
+<h2>2. Operacionalización</h2>
+<div id="tabla"></div>
+</div>
+
+<div class="card">
+<h2>3. Revisor APA - Citas</h2>
+<textarea id="textoAPA" rows="8" placeholder="Pega aquí un párrafo. Ej: De acuerdo a Milla 2020... o ...(Milla 2020)"></textarea>
+<label>N° de página:</label><input id="pagina" type="number" value="1">
+<button onclick="revisarAPA()" style="background:#facc15">REVISAR CITAS APA</button>
+<div id="salidaAPA"></div>
+</div>
+
+<script>
+function generar(){
+  let apellido=document.getElementById('apellido').value.trim();
+  let nombre=document.getElementById('nombre').value.trim();
+  let a=document.getElementById('a').value.trim();
+  let b=document.getElementById('b').value.trim();
+  let c=document.getElementById('c').value.trim();
+  let m=document.getElementById('m').value.trim();
+  let n=document.getElementById('n').value.trim();
+  let lugar=document.getElementById('lugar').value.trim();
+  let anio=document.getElementById('anio').value;
+  let verbo=document.getElementById('verbo').value;
+  if(!a||!b||!c||!m||!n){alert("Completa a, b, c, m y n");return;}
+  let factores=a+", "+b+" y "+c;
+  let texto="Autor: "+apellido+" "+nombre+"\n\n📌 TÍTULO:\nFactores de "+m+" que "+verbo+" en "+n+" en "+lugar+", "+anio+"\n\n❓ PREGUNTA GENERAL:\n¿Qué factores de "+m+" "+verbo+" en "+n+" en "+lugar+", "+anio+"?\n\n🎯 OBJETIVO GENERAL:\nDeterminar los factores de "+m+" que "+verbo+" en "+n+" en "+lugar+", "+anio+", considerando que "+factores+" actúan a través de "+m+".\n\n💡 HIPÓTESIS GENERAL:\nLos factores "+factores+", a través de "+m+", "+verbo+" significativamente en "+n+" en "+lugar+", "+anio+".\n\n🧩 MODELO:\n["+factores+"] → ["+m+" - mediadora] → ["+n+" - dependiente]";
+  document.getElementById('salida').innerText=texto;
+  document.getElementById('tabla').innerHTML="<table><tr><th>Variable</th><th>Dimensión</th><th>Indicador</th></tr><tr><td>Independiente</td><td>"+a+"</td><td>Nivel de "+a+"</td></tr><tr><td>Independiente</td><td>"+b+"</td><td>Nivel de "+b+"</td></tr><tr><td>Independiente</td><td>"+c+"</td><td>Nivel de "+c+"</td></tr><tr><td>Mediadora</td><td>"+m+"</td><td>Dimensiones de "+m+"</td></tr><tr><td>Dependiente</td><td>"+n+"</td><td>Metas y cumplimiento de "+n+"</td></tr></table>";
+}
+function revisarAPA(){
+  let t=document.getElementById('textoAPA').value;
+  let pag=document.getElementById('pagina').value;
+  let out=document.getElementById('salidaAPA'); out.innerHTML="";
+  if(!t){out.innerHTML="<div class='error'>Pega primero un texto.</div>";return;}
+  let regexPar=/\(([A-ZÁÉÍÓÚ][a-záéíóú]+)\s+(\d{4})\)/g; let m1; let err=0;
+  while((m1=regexPar.exec(t))!==null){err++; out.innerHTML+="<div class='error'><b>❌ Error pág. "+pag+"</b><br>Encontrado: ("+m1[1]+" "+m1[2]+")<br><b>Corrección:</b> ("+m1[1]+", "+m1[2]+")</div>";}
+  let sinPar=t.replace(regexPar,""); let regexNar=/\b([A-ZÁÉÍÓÚ][a-záéíóú]+)\s+(\d{4})\b/g; let m2;
+  while((m2=regexNar.exec(sinPar))!==null){err++; out.innerHTML+="<div class='error'><b>❌ Error pág. "+pag+"</b><br>Encontrado: "+m2[1]+" "+m2[2]+"<br><b>Corrección Narrativa:</b> "+m2[1]+" ("+m2[2]+")</div>";}
+  if(err===0){out.innerHTML="<div class='ok'><b>✅ Sin errores en pág. "+pag+"</b><br>Narrativa = Autor (año) / Parentética = (Autor, año)</div>";}
+}
+</script>
+</body>
+</html>
