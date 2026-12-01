@@ -66,9 +66,8 @@ function generar(){
   let verbo=document.getElementById('verbo').value;
   if(!a||!b||!c||!m||!n){alert("Completa a, b, c, m y n");return;}
   let factores=a+", "+b+" y "+c;
-  let texto="Autor: "+apellido+" "+nombre+"\n\n📌 TÍTULO:\nFactores de "+m+" que "+verbo+" en "+n+" en "+lugar+", "+anio+"\n\n❓ PREGUNTA GENERAL:\n¿Qué factores de "+m+" "+verbo+" en "+n+" en "+lugar+", "+anio+"?\n\n🎯 OBJETIVO GENERAL:\nDeterminar los factores de "+m+" que "+verbo+" en "+n+" en "+lugar+", "+anio+", considerando que "+factores+" actúan a través de "+m+".\n\n💡 HIPÓTESIS GENERAL:\nLos factores "+factores+", a través de "+m+", "+verbo+" significativamente en "+n+" en "+lugar+", "+anio+".\n\n🧩 MODELO:\n["+factores+"] → ["+m+" - mediadora] → ["+n+" - dependiente]";
-  document.getElementById('salida').innerText=texto;
-  document.getElementById('tabla').innerHTML="<table><tr><th>Variable</th><th>Dimensión</th><th>Indicador</th></tr><tr><td>Independiente</td><td>"+a+"</td><td>Nivel de "+a+"</td></tr><tr><td>Independiente</td><td>"+b+"</td><td>Nivel de "+b+"</td></tr><tr><td>Independiente</td><td>"+c+"</td><td>Nivel de "+c+"</td></tr><tr><td>Mediadora</td><td>"+m+"</td><td>Dimensiones de "+m+"</td></tr><tr><td>Dependiente</td><td>"+n+"</td><td>Metas y cumplimiento de "+n+"</td></tr></table>";
+let texto="Autor: "+apellido+" "+nombre+"\n\n📌 TÍTULO:\nFactores de "+m+" que "+verbo+" en "+n+" en "+lugar+", "+anio+"\n\n❓ PROBLEMA:\n¿De qué manera los factores "+factores+" a través de "+m+" "+verbo+" en "+n+" en "+lugar+", "+anio+"?\n\n🎯 OBJETIVO GENERAL:\nDeterminar de qué manera los factores "+factores+" a través de "+m+" "+verbo+" en "+n+" en "+lugar+", "+anio+".\n\n💡 HIPÓTESIS GENERAL:\nLos factores "+factores+" a través de "+m+" inciden significativamente en "+n+" en "+lugar+", "+anio+".\n\n📋 MATRIZ DE CONSISTENCIA:\nProblema = Objetivo = Hipótesis. Todo con "+factores+" -> "+m+" -> "+n+".";
+document.getElementById('salida').innerText=texto;
 }
 function revisarAPA(){
   let t=document.getElementById('textoAPA').value;
